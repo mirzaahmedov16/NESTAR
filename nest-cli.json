@@ -4,13 +4,13 @@
   "sourceRoot": "apps/nestar-api/src",
   "compilerOptions": {
     "deleteOutDir": true,
-    "builder": "rspack",
+    "webpack": true,
     "tsConfigPath": "apps/nestar-api/tsconfig.app.json"
   },
   "monorepo": true,
   "root": "apps/nestar-api",
   "projects": {
-    "nestar": {
+    "nestars-api": {
       "type": "application",
       "root": "apps/nestar-api",
       "entryFile": "main",
@@ -19,7 +19,7 @@
         "tsConfigPath": "apps/nestar-api/tsconfig.app.json"
       }
     },
-    "nestar-batch": {
+    "nestars-batch": {
       "type": "application",
       "root": "apps/nestar-batch",
       "entryFile": "main",
