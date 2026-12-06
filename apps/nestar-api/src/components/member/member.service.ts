@@ -5,6 +5,7 @@ import { Member } from '../../libs/dto/member/member';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input';
 import { MemberStatus } from '../../libs/enums/member.enum';
 import { Message } from '../../libs/enums/common.enum';
+import { error } from 'console';
 
 @Injectable()
 export class MemberService {
@@ -17,8 +18,9 @@ export class MemberService {
 			// TODO: Auth via Token
 			return result;
 		} catch (err) {
-			console.log('Error, Service.model:', err);
-			throw new BadRequestException(err);
+			const message = err instanceof Error ? err.message : String(err);
+			console.log('Error, Service.model:', message);
+			throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
 		}
 	}
 	// TODO: Implement login logic
