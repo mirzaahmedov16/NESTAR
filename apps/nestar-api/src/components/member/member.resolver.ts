@@ -21,6 +21,12 @@ export class MemberResolver {
 		return this.memberService.signup(input);
 	}
 
+	@Mutation(() => Member)
+	public async login(@Args('input') input: LoginInput): Promise<Member> {
+		console.log('Mutation: login');
+		return this.memberService.login(input);
+	}
+
 	@UseGuards(AuthGuard)
 	@Mutation(() => String)
 	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
