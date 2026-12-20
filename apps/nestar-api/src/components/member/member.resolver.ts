@@ -40,6 +40,7 @@ export class MemberResolver {
 		@AuthMember('_id') memberId: ObjectId,
 	): Promise<Member> {
 		console.log('Mutation: updateMember');
+		//delete input._id;
 		return await this.memberService.updateMember(memberId, input);
 	}
 
