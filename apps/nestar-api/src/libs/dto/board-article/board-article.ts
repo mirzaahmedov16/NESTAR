@@ -4,6 +4,7 @@ import * as mongoose from 'mongoose';
 import { Member, TotalCounter } from '../member/member';
 import * as mongoose_1 from 'mongoose';
 import type { ObjectId } from 'mongoose';
+import { MeLiked } from '../like/like';
 
 @ObjectType()
 export class BoardArticle {
@@ -47,6 +48,9 @@ export class BoardArticle {
 
 	@Field(() => Member, { nullable: true })
 	memberData?: Member;
+
+	@Field(() => [MeLiked], { nullable: true })
+	meLiked?: MeLiked[];
 }
 
 @ObjectType()
