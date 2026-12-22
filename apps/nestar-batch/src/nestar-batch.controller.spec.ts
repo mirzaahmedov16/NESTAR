@@ -1,7 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NestarBatchController } from './nestar-batch.controller';
 import { NestarBatchService } from './nestar-batch.service';
-import { beforeEach, describe, it } from 'node:test';
 
 describe('NestarBatchController', () => {
 	let nestarBatchController: NestarBatchController;
@@ -16,11 +15,8 @@ describe('NestarBatchController', () => {
 	});
 
 	describe('root', () => {
-		it('should return "Hello World!"', () => {
-			expect(nestarBatchController.getHello());
+		it('should return "Welcome to Nestar BATCH API server!"', () => {
+			expect(nestarBatchController.getHello()).toBe('Welcome to Nestar BATCH API server!');
 		});
 	});
 });
-function expect(arg0: string) {
-	throw new Error('Function not implemented.');
-}
