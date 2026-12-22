@@ -1,6 +1,12 @@
 import { ObjectId } from 'bson';
 
-export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews', 'memberRank'];
+export const availableAgentSorts = [
+	'createdAt',
+	'updatedAt',
+	'memberLikes',
+	'memberViews',
+	'memberRank',
+];
 export const availableMemberSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews'];
 
 export const availableOptions = ['propertyBarter', 'propertyRent'];
@@ -13,7 +19,12 @@ export const availablePropertySorts = [
 	'propertyPrice',
 ];
 
-export const availableBoardArticleSorts = ['createdAt', 'updatedat', 'articlelikes', 'articleviews'];
+export const availableBoardArticleSorts = [
+	'createdAt',
+	'updatedat',
+	'articlelikes',
+	'articleviews',
+];
 
 export const availablecommentSorts = ['createdAt', 'updatedAt'];
 
@@ -37,5 +48,23 @@ export const lookupMember = {
 		localField: 'memberId',
 		foreignField: '_id',
 		as: 'memberData',
+	},
+};
+
+export const lookupFollowingData = {
+	$lookup: {
+		from: 'members',
+		localField: 'followingId',
+		foreignField: '_id',
+		as: 'followingData',
+	},
+};
+
+export const lookupFollowerData = {
+	$lookup: {
+		from: 'members',
+		localField: 'followerId',
+		foreignField: '_id',
+		as: 'followerData',
 	},
 };
